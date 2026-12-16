@@ -1,7 +1,7 @@
 import socket
 
 class Connector:
-    def __init__(self, ip="0.0.0.0", port=9999, timeout=2.0):
+    def __init__(self, ip="127.0.0.1", port=9999, timeout=2.0):
         self.target_ip = ip
         self.target_port = port
         self.timeout = timeout

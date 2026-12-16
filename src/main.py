@@ -2,7 +2,6 @@ import time
 
 from src.fake_exchange import FakeExchange
 
-
 def main():
     exchange = FakeExchange()
     exchange.deploy()

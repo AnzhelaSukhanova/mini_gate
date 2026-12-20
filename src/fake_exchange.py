@@ -5,14 +5,14 @@ import threading
 class FakeExchange:
     def __init__(self, ip = "0.0.0.0", port = 9999):
         self.server = None
-        self.bind_ip = ip
-        self.bind_port = port
+        self.ip = ip
+        self.port = port
 
     def deploy(self):
         self.server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        self.server.bind((self.bind_ip, self.bind_port))
+        self.server.bind((self.ip, self.port))
         self.server.listen()
-        print(f"[+] Listening on port {self.bind_ip} : {self.bind_port}")
+        print(f"[+] Listening on port {self.ip} : {self.port}")
         threading.Thread(target=self._serve, daemon=True).start()
 
 
@@ -36,4 +36,10 @@ class FakeExchange:
 
 
     def stop(self):
-        self.server.close()
+        if self.server:
+            try:
+                self.server.shutdown(socket.SHUT_RDWR)
+            except OSError:
+                pass
+            self.server.close()
+            self.server = None

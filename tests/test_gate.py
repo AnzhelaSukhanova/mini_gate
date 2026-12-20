@@ -1,3 +1,5 @@
+import errno
+
 import pytest
 
 from src.connector import Connector
@@ -31,3 +33,17 @@ def test_connection(connector):
 ])
 def test_order_gets_ack(connector, order):
     assert connector.send_order(order) == "ACK|" + order
+
+
+def test_address_in_use(exchange):
+    second = FakeExchange(port=exchange.port)
+    with pytest.raises(OSError) as exc:
+        second.deploy()
+    assert exc.value.errno == errno.EADDRINUSE
+
+
+def test_connection_refused(exchange):
+    exchange.stop()
+    c = Connector()
+    with pytest.raises(ConnectionRefusedError):
+        c.connect()
